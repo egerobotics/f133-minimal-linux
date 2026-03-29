@@ -1,0 +1,46 @@
+F133 MangoPi MQ - Minimal Fast-Boot Linux Image
+=================================================
+
+Image: f133_minimal.img (52MB raw, 4.2MB compressed)
+
+Components:
+  - boot0 (SPL): Allwinner prebuilt (64KB)
+  - OpenSBI + U-Boot: Allwinner SDK prebuilt (1.1MB)
+  - Linux Kernel 5.4.61: Minimal config with built-in initramfs (3.6MB)
+  - Root Filesystem: BusyBox 1.36.1 static (1.6MB) as initramfs
+  - Serial console: ttyS0 @ 115200 baud
+
+Write to SD card (Linux):
+  # Decompress if needed
+  gunzip f133_minimal.img.gz
+
+  # Write to SD card (replace /dev/sdX with your device)
+  sudo dd if=f133_minimal.img of=/dev/sdX bs=1M status=progress
+  sync
+
+Write to SD card (Windows):
+  Use Win32DiskImager or balenaEtcher with f133_minimal.img
+
+Boot:
+  1. Insert SD card into MangoPi MQ
+  2. Connect UART (ttyS0, 115200, 8N1)
+  3. Power on
+  4. Login as root (no password)
+
+SD Card Layout:
+  Sector 16      (8KB):    boot0 (SPL)
+  Sector 32800   (16MB):   boot_package (OpenSBI + U-Boot + DTB)
+  Sector 40960   (20MB):   sunxi_mbr (partition table)
+  Sector 73728   (36MB):   boot-resource
+  Sector 85232   (41.6MB): env
+  Sector 86240   (42.1MB): boot (kernel + initramfs)
+
+Kernel Config:
+  Based on sun20iw1p1_min_defconfig with additional minimization:
+  - No modules (monolithic kernel)
+  - No framebuffer/graphics
+  - No USB support
+  - No network filesystems
+  - No debug info
+  - Built-in initramfs (fastest boot - no partition mount needed)
+  - Serial console only

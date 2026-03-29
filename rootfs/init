@@ -1,0 +1,29 @@
+#!/bin/sh
+# Minimal fast-boot init for F133 MangoPi MQ
+
+# Mount essential filesystems
+/bin/mount -t proc proc /proc
+/bin/mount -t sysfs sysfs /sys
+/bin/mount -t devtmpfs devtmpfs /dev 2>/dev/null
+/bin/mkdir -p /dev/pts /dev/shm /tmp /var/log
+/bin/mount -t devpts devpts /dev/pts
+/bin/mount -t tmpfs tmpfs /tmp
+/bin/mount -t tmpfs tmpfs /var
+
+# Set hostname
+/bin/hostname mangopi-mq
+
+# Bring up loopback
+/sbin/ifconfig lo 127.0.0.1 up 2>/dev/null
+
+# Print boot info
+echo ""
+echo "====================================="
+echo " MangoPi MQ (F133) - Minimal Linux"
+echo "====================================="
+echo " Kernel: $(uname -r)"
+echo " Uptime: $(cat /proc/uptime | cut -d' ' -f1)s"
+echo ""
+
+# Start shell with proper TTY (job control)
+exec setsid cttyhack /bin/sh </dev/console >/dev/console 2>&1

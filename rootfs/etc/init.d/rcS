@@ -1,0 +1,14 @@
+#!/bin/sh
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /dev/shm /tmp /var/log
+mount -t devpts devpts /dev/pts
+mount -t tmpfs tmpfs /tmp
+mount -t tmpfs tmpfs /var
+hostname mangopi-mq
+ifconfig lo 127.0.0.1 up 2>/dev/null
+echo ""
+echo "====================================="
+echo " MangoPi MQ (F133) - Minimal Linux"
+echo "====================================="
