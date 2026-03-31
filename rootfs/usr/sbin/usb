@@ -1,0 +1,29 @@
+#!/bin/sh
+export LD_LIBRARY_PATH=/lib
+
+case "$1" in
+    mount)
+        insmod /lib/modules/usb-storage.ko 2>/dev/null
+        sleep 2
+        if [ -b /dev/sda1 ]; then
+            mkdir -p /mnt/usb
+            mount /dev/sda1 /mnt/usb
+            echo "USB mounted at /mnt/usb"
+            ls /mnt/usb
+        elif [ -b /dev/sda ]; then
+            mkdir -p /mnt/usb
+            mount /dev/sda /mnt/usb
+            echo "USB mounted at /mnt/usb"
+            ls /mnt/usb
+        else
+            echo "No USB disk found"
+        fi
+        ;;
+    umount)
+        umount /mnt/usb 2>/dev/null
+        echo "USB unmounted"
+        ;;
+    *)
+        echo "Usage: usb {mount|umount}"
+        ;;
+esac

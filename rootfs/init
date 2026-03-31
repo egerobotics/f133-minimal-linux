@@ -5,6 +5,9 @@
 /bin/mount -t proc proc /proc
 /bin/mount -t sysfs sysfs /sys
 /bin/mount -t devtmpfs devtmpfs /dev 2>/dev/null
+
+# Show BMO boot splash
+/bin/busybox dd if=/etc/splash.raw of=/dev/fb0 bs=65536 2>/dev/null
 /bin/mkdir -p /dev/pts /dev/shm /tmp /var/log
 /bin/mount -t devpts devpts /dev/pts
 /bin/mount -t tmpfs tmpfs /tmp
@@ -18,6 +21,7 @@
 
 # Load WiFi module and connect
 insmod /lib/modules/8189fs.ko 2>/dev/null
+insmod /lib/modules/usb-storage.ko 2>/dev/null
 sleep 1
 mkdir -p /var/run/wpa_supplicant
 export LD_LIBRARY_PATH=/lib
