@@ -16,6 +16,15 @@
 # Bring up loopback
 /sbin/ifconfig lo 127.0.0.1 up 2>/dev/null
 
+# Load WiFi module and connect
+insmod /lib/modules/8189fs.ko 2>/dev/null
+sleep 1
+mkdir -p /var/run/wpa_supplicant
+export LD_LIBRARY_PATH=/lib
+ifconfig wlan0 up 2>/dev/null
+wpa_supplicant -B -i wlan0 -c /etc/wifi/wpa_supplicant.conf 2>/dev/null
+udhcpc -i wlan0 -q -t 5 -T 2 2>/dev/null &
+
 # Print boot info
 echo ""
 echo "====================================="

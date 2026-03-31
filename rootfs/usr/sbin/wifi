@@ -1,0 +1,42 @@
+#!/bin/sh
+# WiFi helper for MangoPi MQ (RTL8189FS)
+
+export LD_LIBRARY_PATH=/lib:/usr/lib
+
+case "$1" in
+    up)
+        echo "Bringing up WiFi..."
+        insmod /lib/modules/8189fs.ko 2>/dev/null
+        sleep 1
+        ifconfig wlan0 up 2>/dev/null
+        if [ $? -ne 0 ]; then
+            echo "Error: wlan0 not found. Check driver."
+            exit 1
+        fi
+        wpa_supplicant -B -i wlan0 -c /etc/wifi/wpa_supplicant.conf
+        echo "Requesting IP via DHCP..."
+        udhcpc -i wlan0 -q 2>/dev/null
+        echo "WiFi connected."
+        ifconfig wlan0
+        ;;
+    down)
+        echo "Shutting down WiFi..."
+        killall wpa_supplicant 2>/dev/null
+        ifconfig wlan0 down 2>/dev/null
+        echo "WiFi down."
+        ;;
+    scan)
+        insmod /lib/modules/8189fs.ko 2>/dev/null
+        sleep 1
+        ifconfig wlan0 up 2>/dev/null
+        iwlist wlan0 scan 2>/dev/null | grep -E "ESSID|Quality|Encryption"
+        ;;
+    status)
+        wpa_cli -i wlan0 status 2>/dev/null || echo "WiFi not connected"
+        ;;
+    *)
+        echo "Usage: wifi {up|down|scan|status}"
+        echo ""
+        echo "Edit /etc/wifi/wpa_supplicant.conf to set SSID and password"
+        ;;
+esac

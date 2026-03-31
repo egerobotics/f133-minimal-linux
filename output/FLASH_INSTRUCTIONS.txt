@@ -15,7 +15,7 @@ Write to SD card (Linux):
   gunzip f133_minimal.img.gz
 
   # Write to SD card (replace /dev/sdX with your device)
-  sudo dd if=f133_minimal.img of=/dev/sdX bs=1M status=progress
+  sudo dd if=f133_minimal.img of=/dev/sdb bs=1M status=progress
   sync
 
 Write to SD card (Windows):
